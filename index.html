@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لحظة في عالمهم</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial,Tahoma,sans-serif;
+  background:#f5f1e9;
+  color:#3d5047;
+}
+.container{
+  max-width:650px;
+  margin:auto;
+  padding:25px 16px;
+}
+.card{
+  background:#fffdf8;
+  border-radius:25px;
+  padding:30px 22px;
+  box-shadow:0 8px 30px #0001;
+}
+h1{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:8px;
+}
+.subtitle{
+  text-align:center;
+  color:#718078;
+  margin-bottom:25px;
+}
+.intro{
+  text-align:center;
+  line-height:2;
+  margin-bottom:25px;
+}
+.question{
+  font-size:18px;
+  font-weight:bold;
+  margin:25px 0 12px;
+}
+.option{
+  display:block;
+  background:#fafbf8;
+  border:1px solid #d9dfda;
+  border-radius:14px;
+  padding:13px;
+  margin:9px 0;
+}
+textarea{
+  width:100%;
+  min-height:120px;
+  border:1px solid #d9dfda;
+  border-radius:14px;
+  padding:12px;
+  font:inherit;
+  box-sizing:border-box;
+}
+button{
+  width:100%;
+  border:0;
+  border-radius:16px;
+  padding:15px;
+  margin-top:20px;
+  background:#687d72;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+}
+#message{
+  text-align:center;
+  margin-top:18px;
+  line-height:1.8;
+}
+.footer{
+  text-align:center;
+  color:#8b968f;
+  font-size:12px;
+  margin-top:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card" id="card">
+
+<h1>لحظة في عالمهم</h1>
+
+<div class="subtitle">
+أثرٌ يبقى بعد انتهاء الجولة
+</div>
+
+<div class="intro">
+شكرًا لأنكِ منحتِ نفسكِ لحظة لتشاهدي العالم من زاوية مختلفة.<br>
+قبل أن تغادري، نود أن نعرف: ماذا تركت هذه اللحظة فيكِ؟
+</div>
+
+<form id="form">
+
+<div class="question">
+أي ركن ترك فيكِ أثرًا أكبر؟
+</div>
+
+<label class="option">
+<input type="radio" name="corner" value="أشاهد العالم بلا صوت" required>
+أشاهد العالم بلا صوت
+</label>
+
+<label class="option">
+<input type="radio" name="corner" value="أسمع العالم بلا صورة">
+أسمع العالم بلا صورة
+</label>
+
+<label class="option">
+<input type="radio" name="corner" value="أقرأ كمن لديه عسر القراءة">
+أقرأ كمن لديه عسر القراءة
+</label>
+
+<label class="option">
+<input type="radio" name="corner" value="يد واحدة… هل تكفي؟">
+يد واحدة… هل تكفي؟
+</label>
+
+<label class="option">
+<input type="radio" name="corner" value="طريق بعجلات">
+طريق بعجلات
+</label>
+
+<label class="option">
+<input type="radio" name="corner" value="ضجيج لا يراه أحد">
+ضجيج لا يراه أحد
+</label>
+
+<div class="question">
+بعد هذه التجربة… ما الشيء الذي ستفعلينه بشكل مختلف؟
+</div>
+
+<textarea id="promise"
+placeholder="اكتبي أثركِ في جملة قصيرة…"
+required></textarea>
+
+<button type="submit" id="button">
+أترك أثري 🤍
+</button>
+
+<div id="message"></div>
+
+</form>
+
+<div class="footer">
+لحظة في عالمهم • الثانوية ١٣٤
+</div>
+
+</div>
+</div>
+
+<script>
+
+const API =
+"https://script.google.com/macros/s/AKfycbxQ5xo8tlNbpTgKrKcwcSXH3NOh7ueoR0SX4lzE0andzVa-o3M9BblhrLD3AertAyV-zw/exec";
+
+document.getElementById("form").addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const button=document.getElementById("button");
+const message=document.getElementById("message");
+
+const corner=document.querySelector(
+'input[name="corner"]:checked'
+).value;
+
+const promise=document.getElementById("promise").value.trim();
+
+button.disabled=true;
+message.innerText="جاري حفظ أثركِ…";
+
+try{
+
+const data=new URLSearchParams();
+
+data.append("action","submit");
+data.append("corner",corner);
+data.append("promise",promise);
+
+await fetch(API,{
+method:"POST",
+mode:"no-cors",
+body:data
+});
+
+document.getElementById("card").innerHTML=`
+
+<h1>شكرًا لكِ 🤍</h1>
+
+<div class="subtitle">
+لقد تركتِ أثرًا في «لحظة في عالمهم»
+</div>
+
+<div class="intro" style="margin-top:35px">
+
+قد تنتهي الجولة…<br>
+لكن بعض اللحظات تبقى فينا طويلًا.<br><br>
+
+<strong>
+شكرًا لأنكِ اخترتِ أن تنظري من زاوية أخرى.
+</strong>
+
+</div>
+
+<div class="footer">
+لحظة في عالمهم • الثانوية ١٣٤
+</div>
+
+`;
+
+}catch(error){
+
+button.disabled=false;
+message.innerText="حدث خطأ، حاولي مرة أخرى.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
